@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iBOX Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      color: #1e1e1e;
+      transition: 0.3s;
+    }
+
+    body.dark {
+      background: #050505;
+      color: white;
+    }
+
+    .header {
+      background: white;
+      border-bottom: 1px solid #ececec;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    body.dark .header {
+      background: #101010;
+      border-color: #1d1d1d;
+    }
+
+    .logo {
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      font-weight: 300;
+    }
+
+    .left-header {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .catalog-btn,
+    .theme-btn,
+    .register-btn,
+    .login-btn {
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .catalog-btn {
+      background: #2b79ff;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .catalog-btn:hover {
+      background: #145fff;
+    }
+
+    .right-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .search {
+      width: 340px;
+      height: 48px;
+      border: 1px solid #e6e6e6;
+      border-radius: 10px;
+      padding: 0 18px;
+      outline: none;
+      background: #fafafa;
+      transition: 0.3s;
+    }
+
+    body.dark .search {
+      background: #181818;
+      border-color: #2a2a2a;
+      color: white;
+    }
+
+    .theme-btn {
+      background: #111;
+      color: white;
+      padding: 13px 22px;
+      border-radius: 10px;
+    }
+
+    body.dark .theme-btn {
+      background: #0047ff;
+    }
+
+    .login-btn {
+      background: transparent;
+      border: 2px solid #2b79ff;
+      color: #2b79ff;
+      padding: 12px 24px;
+      border-radius: 10px;
+    }
+
+    .register-btn {
+      background: #2b79ff;
+      color: white;
+      padding: 13px 24px;
+      border-radius: 10px;
+    }
+
+    .container {
+      width: 1280px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .banner {
+      background: linear-gradient(90deg, #2e7cff, #8db8ff);
+      border-radius: 24px;
+      padding: 50px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+      transition: 0.3s;
+    }
+
+    body.dark .banner {
+      background: linear-gradient(90deg, #001c7d, #0047ff);
+    }
+
+    .banner h1 {
+      color: white;
+      font-size: 46px;
+      margin-bottom: 15px;
+    }
+
+    .banner p {
+      color: rgba(255,255,255,0.8);
+      font-size: 18px;
+    }
+
+    .banner button {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 18px 32px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+    }
+
+    .title-row h2 {
+      font-size: 42px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 30px;
+    }
+
+    .filters {
+      background: white;
+      border-radius: 22px;
+      border: 1px solid #ececec;
+      padding: 30px;
+      height: fit-content;
+      transition: 0.3s;
+    }
+
+    body.dark .filters {
+      background: #111;
+      border-color: #222;
+    }
+
+    .filters h3 {
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .filter-block {
+      margin-bottom: 40px;
+    }
+
+    .filter-block h4 {
+      margin-bottom: 18px;
+      font-size: 18px;
+    }
+
+    .price-inputs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .price-inputs input {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid #e6e6e6;
+      padding: 0 15px;
+      background: #fafafa;
+    }
+
+    body.dark .price-inputs input {
+      background: #050505;
+      border-color: #2a2a2a;
+      color: white;
+    }
+
+    .slider {
+      height: 5px;
+      background: #2e7cff;
+      border-radius: 999px;
+    }
+
+    .checkboxes {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ececec;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #2e7cff;
+    }
+
+    body.dark .card {
+      background: #111;
+      border-color: #1e1e1e;
+    }
+
+    .sale {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff2d2d;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+      z-index: 10;
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      padding: 25px;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .rating {
+      color: #2e7cff;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: bold;
+    }
+
+    .old-price {
+      color: gray;
+      text-decoration: line-through;
+      font-size: 18px;
+    }
+
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .auth-box {
+      background: white;
+      width: 420px;
+      border-radius: 24px;
+      padding: 40px;
+    }
+
+    body.dark .auth-box {
+      background: #111;
+    }
+
+    .auth-box h2 {
+      margin-bottom: 25px;
+    }
+
+    .auth-box input {
+      width: 100%;
+      height: 52px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      border: 1px solid #e6e6e6;
+      padding: 0 15px;
+      outline: none;
+    }
+
+    body.dark .auth-box input {
+      background: #050505;
+      border-color: #2a2a2a;
+      color: white;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      background: #2e7cff;
+      color: white;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close {
+      float: right;
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="left-header">
+      <div class="logo">iBOX <span>| Store</span></div>
+
+      <button class="catalog-btn">☰ Каталог</button>
+    </div>
+
+    <div class="right-header">
+      <input class="search" type="text" placeholder="Поиск товаров по сайту">
+
+      <button class="theme-btn" onclick="toggleTheme()">🌙 Ночь</button>
+
+      <button class="login-btn" >Войти</button>
+
+      <a href="Fullscreen.html"><button class="register-btn"  >Регистрация</button></a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="banner">
+      <div>
+        <h1>Не знаете, что выбрать?</h1>
+        <p>Менеджер поможет подобрать устройство</p>
+      </div>
+
+      <button>Оставить заявку</button>
+    </section>
+
+    <div class="title-row">
+      <h2>ХИТЫ ПРОДАЖ</h2>
+    </div>
+
+    <div class="content">
+
+      <aside class="filters">
+        <h3>ФИЛЬТРЫ</h3>
+
+        <div class="filter-block">
+          <h4>Стоимость</h4>
+
+          <div class="price-inputs">
+            <input value="7499">
+            <input value="27999">
+          </div>
+
+          <div class="slider"></div>
+        </div>
+
+        <div class="filter-block">
+          <h4>Тип крепления</h4>
+
+          <div class="checkboxes">
+            <label><input type="checkbox"> Коврик и присоска</label>
+            <label><input type="checkbox"> Магнит</label>
+          </div>
+        </div>
+      </aside>
+
+      <section class="products">
+
+        <div class="card">
+          <div class="sale">АКЦИЯ ДО 31.05</div>
+          <img src="https://images.unsplash.com/photo-1516724562728-afc824a36e84?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="card-content">
+            <div class="rating">★ 5.0 · 115 отзывов</div>
+            <h3>iBOX Alpha WiFi</h3>
+
+            <div class="price-row">
+              <div class="price">6 749 ₽</div>
+              <div class="old-price">7499</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sale">АКЦИЯ ДО 31.05</div>
+          <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="card-content">
+            <div class="rating">★ 5.0 · 18 отзывов</div>
+            <h3>iBOX F5+ WiFi</h3>
+
+            <div class="price-row">
+              <div class="price">17 999 ₽</div>
+              <div class="old-price">19999</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sale">АКЦИЯ ДО 31.05</div>
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop">
+
+          <div class="card-content">
+            <div class="rating">★ 4.9 · 31 отзыв</div>
+            <h3>iBOX RoadScan PRO 4K</h3>
+
+            <div class="price-row">
+              <div class="price">14 799 ₽</div>
+              <div class="old-price">17999</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </div>
+
+  <div class="auth-modal" id="authModal">
+    <div class="auth-box">
+      <span class="close" onclick="closeAuth()">×</span>
+
+      <h2>Регистрация</h2>
+
+      <input type="text" placeholder="Имя">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Пароль">
+
+      <button class="submit-btn" onclick="register()">Создать аккаунт</button>
+    </div>
+  </div>
+
+  <script>
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+
+      const btn = document.querySelector('.theme-btn');
+
+      if(document.body.classList.contains('dark')) {
+        btn.innerHTML = '☀ День';
+      } else {
+        btn.innerHTML = '🌙 Ночь';
+      }
+    }
+
+  </script>
+
+</body>
+</html>
